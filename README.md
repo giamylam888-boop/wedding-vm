@@ -107,7 +107,7 @@ Migration tạo sẵn bucket Storage `media` (đọc công khai, chỉ chủ thi
 
 ## Deploy lên Netlify
 
-1. Đẩy code lên GitHub (repo của bạn, ví dụ `Wedding-invitation`).
+1. Đẩy mã nguồn đã giải nén lên GitHub. Thư mục `src/` phải nằm cạnh `package.json`; chỉ tải tệp ZIP lên sẽ không đủ để Netlify build.
 2. Netlify → **Add new site → Import from Git** → chọn repo. Build command `npm run build`, publish `dist` (đã có trong `netlify.toml`).
 3. **Site configuration → Environment variables** – thêm:
 

@@ -1,0 +1,160 @@
+@import 'tailwindcss';
+
+@theme {
+  --font-sans: 'Be Vietnam Pro', 'Noto Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-serif: 'Cormorant Garamond', 'Noto Serif', Georgia, serif;
+}
+
+html,
+body,
+#root {
+  min-height: 100%;
+}
+
+body {
+  margin: 0;
+  -webkit-text-size-adjust: 100%;
+  -webkit-tap-highlight-color: transparent;
+  text-rendering: optimizeLegibility;
+  /* Không để trình duyệt tự tạo đậm/nghiêng giả làm vỡ dấu tiếng Việt khi font có sẵn weight */
+  font-synthesis-weight: none;
+  overflow-x: hidden;
+}
+
+button {
+  cursor: pointer;
+}
+
+img {
+  -webkit-user-drag: none;
+}
+
+/* Cánh hoa rơi nhẹ */
+@keyframes petal-fall {
+  0% {
+    transform: translate3d(0, -10%, 0) rotate(0deg);
+    opacity: 0;
+  }
+  10% {
+    opacity: 0.9;
+  }
+  50% {
+    transform: translate3d(28px, 50vh, 0) rotate(160deg);
+  }
+  90% {
+    opacity: 0.8;
+  }
+  100% {
+    transform: translate3d(-18px, 105vh, 0) rotate(320deg);
+    opacity: 0;
+  }
+}
+.petal {
+  animation-name: petal-fall;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+  will-change: transform;
+}
+
+.mask-soft {
+  -webkit-mask-image: radial-gradient(ellipse 72% 72% at 50% 50%, #000 58%, transparent 100%);
+  mask-image: radial-gradient(ellipse 72% 72% at 50% 50%, #000 58%, transparent 100%);
+}
+
+/* Mặt nạ ảnh theo section (Style Editor → Image mask) */
+.imask-arch [data-img] {
+  border-radius: 999px 999px 0 0 !important;
+}
+.imask-circle [data-img] {
+  border-radius: 9999px !important;
+  aspect-ratio: 1 / 1;
+}
+.imask-rounded [data-img] {
+  border-radius: 24px !important;
+}
+.imask-soft [data-img] {
+  -webkit-mask-image: radial-gradient(ellipse 72% 72% at 50% 50%, #000 58%, transparent 100%);
+  mask-image: radial-gradient(ellipse 72% 72% at 50% 50%, #000 58%, transparent 100%);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .petal {
+    display: none;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* ---------- Editor UI ---------- */
+.ed-input {
+  width: 100%;
+  border-radius: 10px;
+  border: 1px solid #e7e0dc;
+  background: #fff;
+  padding: 7px 10px;
+  font-size: 13px;
+  color: #3f3734;
+  outline: none;
+}
+.ed-input:focus {
+  border-color: #d7a3ae;
+  box-shadow: 0 0 0 3px rgba(215, 163, 174, 0.2);
+}
+.ed-label {
+  display: block;
+  font-size: 11px;
+  font-weight: 500;
+  color: #8a7f7a;
+  margin-bottom: 4px;
+  letter-spacing: 0.02em;
+}
+.ed-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  border-radius: 10px;
+  padding: 7px 12px;
+  font-size: 13px;
+  font-weight: 500;
+  border: 1px solid #e7e0dc;
+  background: #fff;
+  color: #4a413d;
+  transition: background 0.15s;
+  white-space: nowrap;
+}
+.ed-btn:hover {
+  background: #faf6f4;
+}
+.ed-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+.ed-btn-primary {
+  background: #4a3f3b;
+  border-color: #4a3f3b;
+  color: #fff;
+}
+.ed-btn-primary:hover {
+  background: #2f2826;
+}
+.ed-btn-danger {
+  color: #b5525e;
+}
+.ed-scroll::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+.ed-scroll::-webkit-scrollbar-thumb {
+  background: #e3d9d5;
+  border-radius: 6px;
+}
+input[type='range'].ed-range {
+  width: 100%;
+  accent-color: #c98a97;
+}
